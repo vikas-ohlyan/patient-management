@@ -36,7 +36,7 @@ public class PatientController {
     }
 
     @PostMapping
-    @Operation(summary = "Create a new tatient")
+    @Operation(summary = "Create a new patient")
     public ResponseEntity<PatientResponseDTO> createPatient(@Valid @RequestBody PatientRequestDTO requestDTO) {
         log.info("In createPatient method");
         PatientResponseDTO patientResponseDTO = patientService.createPatient(requestDTO);
