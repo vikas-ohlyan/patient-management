@@ -2,10 +2,13 @@ package com.pm.patientservice.controller;
 
 import com.pm.patientservice.dto.PatientRequestDTO;
 import com.pm.patientservice.dto.PatientResponseDTO;
+import com.pm.patientservice.exception.GlobalExceptionHandler;
 import com.pm.patientservice.service.PatientService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,6 +20,7 @@ import java.util.UUID;
 @Tag(name = "Patient", description = "API for managing patients")
 public class PatientController {
     private final PatientService patientService;
+    private static final Logger log = LoggerFactory.getLogger(PatientController.class);
 
     public PatientController(PatientService patientService) {
         this.patientService = patientService;
@@ -25,6 +29,7 @@ public class PatientController {
     @GetMapping
     @Operation(summary = "Get Patients")
     public ResponseEntity<List<PatientResponseDTO>> getPatients() {
+        log.info("In getPatients method");
         List<PatientResponseDTO> patients = patientService.getPatients();
 
         return ResponseEntity.ok().body(patients);
